@@ -6,12 +6,15 @@ name: Proof corpus
 # Job entries runs pinned third-party repos and has no secrets.
 # Job license-probe runs only this repo and a separate test-account token.
 #
-# The weekly schedule is disabled until TERACLAW_RUNNER_SHA256 points at a
-# tagged runner release. A weekly red run that is expected teaches everyone to
-# ignore red; re-enable the cron once the pin is real.
+# The daily schedule runs on the owner-accepted pinned runner
+# (aef0367e..., source 6e98b67a). ADR 0041 (2026-11-27) accepts that pin without
+# a tagged runner release and sets the 1.0 corpus bar to five consecutive clean
+# daily finals. A red run fails; never mask it.
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * *'
 
 permissions:
   contents: read
