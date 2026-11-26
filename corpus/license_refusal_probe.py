@@ -32,7 +32,7 @@ BASE = "https://teraclaw.org"
 # Keep in sync with teraclaw_engine._version.__version__. The engine repo's
 # scripts/sync-version.mjs fails when this marker is stale and its sibling
 # teraclaw-corpus checkout is present.
-ENGINE_VERSION = "0.9.10"
+ENGINE_VERSION = "0.9.20"
 USER_AGENT = f"TeraClaw-Engine/{ENGINE_VERSION} (+https://teraclaw.org)"
 WRONG_SIG = f"ed25519:{'00' * 64}"
 
