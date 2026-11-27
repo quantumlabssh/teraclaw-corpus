@@ -4,11 +4,12 @@ Public hosted proof corpus. It does not run on a self-hosted runner. It does
 not call `teraclaw-verify-action`. That action verifies the repository that
 calls it. This corpus verifies pinned third-party commits instead.
 
-Triggers are `workflow_dispatch` plus a daily `schedule` at 06:00 UTC. A pull
-request cannot start it. The schedule runs on the owner-accepted pinned runner
+Triggers are `workflow_dispatch` plus a daily `schedule` at 06:17 UTC (off the
+top of the hour; GitHub delays or drops on-the-hour schedules). A pull request
+cannot start it. The schedule runs on the owner-accepted pinned runner
 (`aef0367e...`, source `6e98b67a`); ADR 0041 accepts that pin without a tagged
-runner release and sets the 1.0 corpus bar to five consecutive clean daily
-finals. A red run fails; never mask it.
+runner release and sets the 1.0 corpus bar to 5 consecutive clean daily runs.
+A red run fails; never mask it.
 
 `permissions` is `contents: read`. The corpus does not post GitHub checks. A
 false `verified` fails the job. Evidence from a manual run is the entry summary
@@ -61,15 +62,18 @@ explicit error: an empty pin must not produce a green workflow that tested
 nothing. The daily cron started 2026-11-27 on the pinned signed build; a change
 to the pin restarts the five-day streak.
 
-## Five-day 1.0 bar
+## Five-run 1.0 bar
 
-ADR 0041 (2026-11-27) replaces the four-week corpus clock with five
-consecutive clean daily finals on the pinned runner. Each day's **final** run
-must be green with all 13 rows matching and no false `verified`; record its run
-id, commit, and runner hash in
-`docs/verification-evidence/runs/corpus-YYYY-MM-DD.md` in the engine repo. A red
-or missing day restarts the streak. The clock starts with the first scheduled
-run after 2026-11-27.
+ADR 0041 (2026-11-27) replaces the four-week corpus clock with **5 consecutive
+clean daily runs** on the pinned runner — 5 days, not a month of coverage. Each
+day's **final** run must be green with all 13 rows matching and no false
+`verified`; record its run id, commit, and runner hash in
+`docs/verification-evidence/runs/corpus-YYYY-MM-DD.md` in the engine repo.
+
+**Missed or red day.** If a scheduled run has not started by 12:00 UTC, a manual
+`workflow_dispatch` at the same pin counts as that day's run; record it as
+"manual, schedule dropped". A red run, or a day with no run at all, resets the
+count to zero. The clock starts with the first run of 2026-11-27.
 
 ## Probe secrets and variable
 
