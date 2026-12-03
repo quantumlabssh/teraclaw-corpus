@@ -11,6 +11,8 @@ cannot start it. The schedule runs on the owner-accepted pinned runner
 runner release and sets the 1.0 corpus bar to 5 consecutive clean daily runs.
 A red run fails; never mask it.
 
+The workflow deliberately uses pnpm action `version: 10` / `pnpm@10.17.0` and Rust `stable` (`corpus.yml:35-41`, `:197-213`) while the product repos pin pnpm 12.21 and Rust 1.99.1. These are reproducibility pins for the signed runner, not drift — do not "fix" them to match the products.
+
 `permissions` is `contents: read`. The corpus does not post GitHub checks. A
 false `verified` fails the job. Evidence from a manual run is the entry summary
 artifact.
